@@ -40,6 +40,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .bar{border-radius:28px;padding:10px}.bar small{display:block;font-size:11px;color:#6b6880;padding-inline-start:14px}.bar b{font-size:21px}.bar button{background:#3372f5;flex:0 0 60%;padding:15px}
 #cart{padding-bottom:90px}
 .way{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.way label{display:flex;gap:8px;align-items:center;border:1px solid #e3e1ea;border-radius:12px;padding:12px;margin:0}.way input{width:auto;margin:0}.link{background:none;border:0;color:#462bd4;text-decoration:underline;padding:4px 0}
+.ov{position:fixed;inset:0;background:rgba(20,18,46,.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}.ov[hidden]{display:none}.pop{position:relative;background:#fff;border-radius:22px;padding:24px 18px;width:100%;max-width:340px;text-align:center}.pop h3{margin:0 0 6px}.pop p{font-size:13px;color:#6b6880;margin:6px 0}.boxes{display:flex;gap:10px;justify-content:center;margin:16px 0}.boxes input{width:58px;height:64px;padding:0;margin:0;text-align:center;font-size:28px;font-weight:700;border:2px solid #dcd9e6;border-radius:14px}.boxes input:focus{border-color:#462bd4;outline:0}#oe{color:#b3261e;min-height:18px}#ok{width:100%;background:#462bd4;color:#fff;border:0;border-radius:99px;padding:14px;font:700 16px inherit;font-family:inherit}#ox{position:absolute;top:8px;left:12px;background:none;border:0;font-size:26px;color:#6b6880}
 </style></head><body><div class="wrap">
 <main class="view on" id="home" style="padding:0">
 <header class="top"><div class="tiles" id="tiles"></div>
@@ -63,14 +64,14 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 <label>طريقة الاستلام</label><div class="way"><label><input type="radio" name="way" value="d" checked> توصيل (25 درهم)</label><label><input type="radio" name="way" value="p"> استلام من عجمان (مجاناً)</label></div>
 <div id="adbox"><label for="ad">المنطقة والعنوان</label><input id="ad" required></div>
 <label for="nt">ملاحظات</label><textarea id="nt" rows="2"></textarea>
-<div id="sums"></div><div id="otpbox" hidden><label for="otp">رمز التحقق المرسل على واتساب</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr"><p id="oi" style="font-size:12px;color:#6b6880;margin:6px 0"></p><button type="button" id="re" class="link">إعادة إرسال الرمز</button></div>
-<button class="go" id="send">تأكيد الطلب وإصدار الفاتورة</button>
+<div id="sums"></div><button class="go" id="send">تأكيد الطلب وإصدار الفاتورة</button>
 <p class="unit" style="margin-top:8px">تصلك الفاتورة على واتساب للمراجعة والتوقيع، ثم ترسل لنا تصميمك.</p><div class="err" id="er"></div></form></section>
 <section class="view" id="done"><div class="box" style="text-align:center"><h2>تم استلام طلبك ✅</h2><p id="dm"></p><a class="go" id="sign" style="display:block">مراجعة وتوقيع الفاتورة</a></div></section>
 <section class="view" id="account"><h2>حسابي والمساعدة</h2><div class="box links">
 <a href="https://wa.me/971542503114">تواصل عبر واتساب</a><a href="tel:+971505405996">اتصل بنا: 0505405996</a><a href="/wholesale">طلبات الجملة والشركات</a><a href="/payment">الدفع</a><a href="/shipping-policy">التوصيل</a><a href="/return-policy">الإرجاع والاستبدال</a><a href="/privacy">الخصوصية</a><a href="/terms">الشروط والأحكام</a></div></section>
 </div>
 <div class="bar" id="bar"><div><small>المجموع</small><b id="bt"></b></div><button id="co">إتمام الشراء</button></div>
+<div id="otpbox" class="ov" hidden><div class="pop" role="dialog" aria-modal="true" aria-label="رمز التحقق"><button type="button" id="ox" aria-label="إغلاق">×</button><h3>رمز التحقق</h3><p id="oi"></p><div class="boxes" dir="ltr"><input inputmode="numeric" autocomplete="one-time-code" aria-label="الرقم 1"><input inputmode="numeric" aria-label="الرقم 2"><input inputmode="numeric" aria-label="الرقم 3"><input inputmode="numeric" aria-label="الرقم 4"></div><p id="oe"></p><button type="button" id="ok">تأكيد وإصدار الفاتورة</button><button type="button" id="re" class="link">إعادة إرسال الرمز</button></div></div>
 <nav><button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>الرئيسية</button><button data-go="cats"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8"/></svg>الأقسام</button><button data-go="offer"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4M9 17l6-5"/></svg>العروض</button><button data-go="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6 18c2-4 10-4 12 0"/></svg>حسابي</button><button data-go="cart"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>العربة<span id="n" hidden></span></button></nav>
 <script>window.IG_LOG_URL="";window.IGL="ar";window.IGCAT={"business-cards": {"n": "بطاقات أعمال – 1000 بطاقة", "p": 80}, "premium-cards": {"n": "بطاقات أعمال فاخرة", "p": 126}, "flyers": {"n": "منشورات إعلانية (فلايرز)", "p": 98.7}, "stickers": {"n": "ملصقات (ستيكرات)", "p": 120}, "roll-up": {"n": "رول أب مع حامل", "p": 210}, "brochures": {"n": "بروشورات مطوية", "p": 459.9}, "letterhead": {"n": "ورق رسمي", "p": 56.7}, "envelopes": {"n": "أظرف مطبوعة", "p": 684.6}, "bill-books": {"n": "دفاتر فواتير وإيصالات وسندات قبض وصرف", "p": 214.2}, "kraft-bags": {"n": "أكياس كرافت مطبوعة", "p": 1677.9}, "table-mats": {"n": "مفارش طاولات ورقية", "p": 401.1}};</script>
 <script>
@@ -101,23 +102,35 @@ else if(b.classList.contains('add')){var a=b.closest('.card'),p=P.filter(functio
 else if(b.dataset.q){var c=cart[b.dataset.i];c.n=Math.min(50,c.n+ +b.dataset.q);if(c.n<1)cart.splice(b.dataset.i,1);draw()}
 else if(b.dataset.go){var g=b.dataset.go;if(g==='cats'){show('home');$('tiles').scrollIntoView({behavior:'smooth'})}else if(g==='offer'){show('home');location.hash='';location.hash='offer'}else{show(g);if(g==='cart'&&cart.length)track('InitiateCheckout',{currency:'AED',value:sub()+fee()})}}});
 $('q').addEventListener('input',grid);$('em').addEventListener('change',draw);
-var otpToken='',otpPhone='',ticket='',ticketAt=0,ticketPhone='';
+var ticket='',ticketAt=0,ticketPhone='',otpPhone='';
 function mobile(){var p=$('ph').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\D/g,'').replace(/^00/,'').replace(/^971/,'').replace(/^0/,'');return /^5\d{8}$/.test(p)?'971'+p:''}
 function post(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function fail(m){var e=new Error(m);e.shown=true;throw e}
-function label(){var o=!$('otpbox').hidden,c=$('cart').classList.contains('on');$('send').textContent=o?'تأكيد الرمز وإصدار الفاتورة':'أرسل رمز التحقق على واتساب';$('co').textContent=!c?'إتمام الشراء':o?'تأكيد الرمز':'أرسل رمز التحقق'}
-function sendCode(phone){return post({action:'send_otp',to:phone}).then(function(j){if(!j.success)fail(j.error||'تعذّر إرسال الرمز، راسلنا على واتساب.');otpToken=j.token;otpPhone=phone;$('otpbox').hidden=false;$('otp').value='';
-$('oi').textContent=j.via==='text'?'إذا لم يصلك الرمز: ابعت «مرحبا» على واتساب 0542503114 ثم اضغط إعادة الإرسال.':'أرسلنا رمزاً من 6 أرقام إلى +'+phone;$('otp').focus({preventScroll:true});$('otpbox').scrollIntoView({behavior:'smooth',block:'center'})})}
+function label(){$('send').textContent='أرسل رمز التحقق على واتساب';$('co').textContent=$('cart').classList.contains('on')?'أرسل رمز التحقق':'إتمام الشراء'}
+var box=[].slice.call(document.querySelectorAll('.boxes input'));
+function digits(s){return s.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\D/g,'')}
+function code(){return box.map(function(i){return i.value}).join('')}
+function clearBoxes(){box.forEach(function(i){i.value=''});box[0].focus()}
+function sendCode(phone){return post({action:'web_otp_send',phone:phone}).then(function(j){if(!j.ok)fail(j.error||'تعذّر إرسال الرمز، راسلنا على واتساب.');otpPhone=phone;$('otpbox').hidden=false;$('oe').textContent='';
+$('oi').textContent=j.via==='text'?'إذا لم يصلك الرمز: ابعت «مرحبا» على واتساب 0542503114 ثم اضغط إعادة الإرسال.':'أدخل الرمز المرسل على واتساب إلى '+$('ph').value;clearBoxes()})}
 function order(phone){var value=sub()+fee();return post({action:'web_order',name:$('nm').value,phone:phone,ticket:ticket,pickup:pick(),address:pick()?'':$('em').value+' - '+$('ad').value,notes:$('nt').value,items:cart.map(function(c){return {id:c.id,variant:c.v,count:c.n}})}).then(function(j){if(!j.ok){if(j.code==='OTP')ticket='';fail(j.error||'تعذّر إرسال الطلب، راسلنا على واتساب.')}
 $('dm').textContent='رقم الفاتورة '+j.invoiceNumber+' · المجموع '+money(j.total)+' درهم. '+(j.sent?'أرسلناها إلى واتساب.':'افتح الرابط أدناه للتوقيع.');$('sign').href=j.signUrl;cart=[];$('otpbox').hidden=true;show('done');track('Purchase',{currency:'AED',value:value});
 if(window.gtag)gtag('event','conversion',{send_to:'AW-18248834697/8--aCKD_-sEcEIm93P1D',value:value,currency:'AED'})})}
-function run(job){var b=$('send');b.disabled=true;$('er').textContent='';job().catch(function(e){$('er').textContent=e.shown?e.message:'تعذّر الاتصال، تأكد من الإنترنت وحاول مرة أخرى.'}).then(function(){b.disabled=false;label();if($('er').textContent)$('er').scrollIntoView({behavior:'smooth',block:'center'})})}
+var busy=false;
+function run(job){if(busy)return;busy=true;var bs=[$('send'),$('ok'),$('re')];bs.forEach(function(b){b.disabled=true});$('er').textContent='';$('oe').textContent='';
+job().catch(function(e){var m=e.shown?e.message:'تعذّر الاتصال، تأكد من الإنترنت وحاول مرة أخرى.';if($('otpbox').hidden){$('er').textContent=m;$('er').scrollIntoView({behavior:'smooth',block:'center'})}else{$('oe').textContent=m;clearBoxes()}}).then(function(){busy=false;bs.forEach(function(b){b.disabled=false})})}
 $('f').addEventListener('submit',function(e){e.preventDefault();run(function(){var phone=mobile();if(!phone)return Promise.resolve().then(function(){fail('يرجى إدخال رقم موبايل إماراتي صحيح (05XXXXXXXX)')});
 if(ticket&&ticketPhone===phone&&Date.now()-ticketAt<840000)return order(phone);
-if($('otpbox').hidden||otpPhone!==phone)return sendCode(phone);
-return post({action:'verify_otp',to:phone,otp:$('otp').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).trim(),token:otpToken}).then(function(j){if(!j.success)fail(j.code==='EXPIRED'?'انتهت صلاحية الرمز، اطلب رمزاً جديداً.':'الرمز غير صحيح.');ticket=j.ticket;ticketAt=Date.now();ticketPhone=phone;return order(phone)})})});
-$('re').addEventListener('click',function(){var p=mobile();if(p)run(function(){return sendCode(p)})});
-$('ph').addEventListener('input',function(){if(mobile()!==otpPhone){$('otpbox').hidden=true;label()}});
+return sendCode(phone)})});
+function confirmCode(){var phone=otpPhone,c=code();if(c.length<4){$('oe').textContent='أدخل الأرقام الأربعة';return}
+run(function(){var go=ticket&&ticketPhone===phone&&Date.now()-ticketAt<840000?Promise.resolve():post({action:'web_otp_verify',phone:phone,otp:c}).then(function(j){if(!j.ok)fail(j.error||'الرمز غير صحيح');ticket=j.ticket;ticketAt=Date.now();ticketPhone=phone});return go.then(function(){return order(phone)})})}
+box.forEach(function(el,i){el.addEventListener('input',function(){var d=digits(el.value);if(!d){el.value='';return}
+var start=d.length>1?0:i;d.slice(0,4-start).split('').forEach(function(ch,k){box[start+k].value=ch});var next=box[Math.min(3,start+d.length)];next.focus();if(code().length===4)confirmCode()});
+el.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!el.value&&i){box[i-1].value='';box[i-1].focus();e.preventDefault()}});
+el.addEventListener('focus',function(){el.select()})});
+$('ok').addEventListener('click',confirmCode);
+$('ox').addEventListener('click',function(){$('otpbox').hidden=true});
+$('re').addEventListener('click',function(){run(function(){return sendCode(otpPhone)})});
 document.querySelectorAll('input[name="way"]').forEach(function(r){r.addEventListener('change',function(){$('adbox').hidden=pick();$('ad').required=!pick();draw()})});
 tiles();grid();draw();label();
 if(location.hash==='#cart')show('cart');
