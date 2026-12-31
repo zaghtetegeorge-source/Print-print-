@@ -1,5 +1,10 @@
 {
  "delivery": 25,
+ "discount": {
+  "min": 300,
+  "pct": 10
+ },
+ "freeDelivery": 500,
  "products": [
   {
    "id": "business-cards",

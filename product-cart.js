@@ -30,7 +30,7 @@
       if (line) line.n = Math.min(50, line.n + 1); else cart.push({ id: hit.p.id, v: vid, n: 1 });
       try { localStorage.setItem('igCart', JSON.stringify(cart)); } catch (e) { return; }
       if (window.fbq) fbq('track', 'AddToCart', { content_ids: [hit.p.id], currency: 'AED', value: hit.v.price });
-      location.href = '/#cart';
+      location.href = '/#more';
     });
   });
 })();
