@@ -101,6 +101,7 @@ fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.s
 $('dm').textContent='رقم الفاتورة '+j.invoiceNumber+' · المجموع '+money(j.total)+' درهم. '+(j.sent?'أرسلناها إلى واتساب.':'افتح الرابط أدناه للتوقيع.');$('sign').href=j.signUrl;cart=[];show('done');track('Purchase',{currency:'AED',value:value});
 if(window.gtag)gtag('event','conversion',{send_to:'AW-18248834697/8--aCKD_-sEcEIm93P1D',value:value,currency:'AED'})}).catch(function(err){$('er').textContent=err.message&&/[؀-ۿ]/.test(err.message)?err.message:'تعذّر إرسال الطلب، حاول مرة أخرى أو راسلنا على واتساب.'}).then(function(){b.disabled=false})});
 tiles();grid();draw();
+if(location.hash==='#cart')show('cart');
 })();
 </script>
 <script src="/offer.js" defer></script>
