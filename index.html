@@ -91,11 +91,11 @@ var n=cart.reduce(function(s,c){return s+c.n},0),t=sub()+fee();$('n').hidden=!n;
 $('lines').innerHTML=cart.length?cart.map(function(c,i){var x=find(c);return '<div class="line"><div class="pic"><img src="'+x.p.img+'" alt=""><span class="qty"><button type="button" data-q="1" data-i="'+i+'">+</button>'+c.n+'<button type="button" data-q="-1" data-i="'+i+'">'+(c.n>1?'−':'🗑')+'</button></span></div><div class="info"><h3>'+esc(x.p.name)+'</h3><div class="chip">'+esc(x.v.name)+'</div><div class="price"><b>'+money(x.v.price)+'</b> <small>درهم</small></div><div class="chip fast">⚡ طباعة خلال 2–3 أيام</div></div></div>'}).join(''):'<p style="padding:14px">العربة فارغة</p>';
 $('mall').style.display=cart.length?'':'none';$('cnt').textContent=n+' منتج';
 $('f').style.display=cart.length?'':'none';$('sums').innerHTML='<div class="sum"><span>المنتجات</span><span>'+money(sub())+'</span></div><div class="sum"><span>'+(pick()?'الاستلام من عجمان':'التوصيل')+'</span><span>'+fee()+'</span></div><div class="sum t"><span>المجموع</span><span>'+money(t)+' درهم</span></div>';
-$('bt').textContent=money(t)+' درهم';$('emc').textContent=$('em').value;$('bar').classList.toggle('on',n>0&&($('home').classList.contains('on')||$('cart').classList.contains('on')))}
+$('bt').textContent=money(t)+' درهم';$('emc').textContent=$('em').value;$('bar').classList.toggle('on',n>0&&($('home').classList.contains('on')||$('cart').classList.contains('on')));if($('otpbox'))label()}
 function show(v){['home','cart','done','account'].forEach(function(i){$(i).classList.toggle('on',i===v)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===v)});draw();scrollTo(0,0)}
 function track(n,d){if(window.fbq)fbq('track',n,d)}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-if(b.id==='co'){if($('cart').classList.contains('on')){$('f').scrollIntoView({behavior:'smooth'});$('nm').focus({preventScroll:true})}else{show('cart');track('InitiateCheckout',{currency:'AED',value:sub()+fee()})}}
+if(b.id==='co'){if($('cart').classList.contains('on')){if(!$('send').disabled)$('f').requestSubmit()}else{show('cart');track('InitiateCheckout',{currency:'AED',value:sub()+fee()})}}
 else if(b.dataset.c){cat=b.dataset.c;tiles();grid()}
 else if(b.classList.contains('add')){var a=b.closest('.card'),p=P.filter(function(x){return x.id===a.dataset.id})[0],s=a.querySelector('select'),v=s?s.value:p.variants[0].id,l=cart.filter(function(c){return c.id===p.id&&c.v===v})[0];if(l)l.n=Math.min(50,l.n+1);else cart.push({id:p.id,v:v,n:1});track('AddToCart',{content_ids:[p.id],currency:'AED',value:find({id:p.id,v:v}).v.price});b.textContent='تمت الإضافة ✓';setTimeout(function(){b.textContent='أضف للعربة'},900);draw()}
 else if(b.dataset.q){var c=cart[b.dataset.i];c.n=Math.min(50,c.n+ +b.dataset.q);if(c.n<1)cart.splice(b.dataset.i,1);draw()}
@@ -105,13 +105,13 @@ var otpToken='',otpPhone='',ticket='',ticketAt=0,ticketPhone='';
 function mobile(){var p=$('ph').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\D/g,'').replace(/^00/,'').replace(/^971/,'').replace(/^0/,'');return /^5\d{8}$/.test(p)?'971'+p:''}
 function post(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 function fail(m){var e=new Error(m);e.shown=true;throw e}
-function label(){$('send').textContent=!$('otpbox').hidden?'تأكيد الرمز وإصدار الفاتورة':'أرسل رمز التحقق على واتساب'}
+function label(){var o=!$('otpbox').hidden,c=$('cart').classList.contains('on');$('send').textContent=o?'تأكيد الرمز وإصدار الفاتورة':'أرسل رمز التحقق على واتساب';$('co').textContent=!c?'إتمام الشراء':o?'تأكيد الرمز':'أرسل رمز التحقق'}
 function sendCode(phone){return post({action:'send_otp',to:phone}).then(function(j){if(!j.success)fail(j.error||'تعذّر إرسال الرمز، راسلنا على واتساب.');otpToken=j.token;otpPhone=phone;$('otpbox').hidden=false;$('otp').value='';
-$('oi').textContent=j.via==='text'?'إذا لم يصلك الرمز: ابعت «مرحبا» على واتساب 0542503114 ثم اضغط إعادة الإرسال.':'أرسلنا رمزاً من 6 أرقام إلى +'+phone;$('otp').focus()})}
+$('oi').textContent=j.via==='text'?'إذا لم يصلك الرمز: ابعت «مرحبا» على واتساب 0542503114 ثم اضغط إعادة الإرسال.':'أرسلنا رمزاً من 6 أرقام إلى +'+phone;$('otp').focus({preventScroll:true});$('otpbox').scrollIntoView({behavior:'smooth',block:'center'})})}
 function order(phone){var value=sub()+fee();return post({action:'web_order',name:$('nm').value,phone:phone,ticket:ticket,pickup:pick(),address:pick()?'':$('em').value+' - '+$('ad').value,notes:$('nt').value,items:cart.map(function(c){return {id:c.id,variant:c.v,count:c.n}})}).then(function(j){if(!j.ok){if(j.code==='OTP')ticket='';fail(j.error||'تعذّر إرسال الطلب، راسلنا على واتساب.')}
 $('dm').textContent='رقم الفاتورة '+j.invoiceNumber+' · المجموع '+money(j.total)+' درهم. '+(j.sent?'أرسلناها إلى واتساب.':'افتح الرابط أدناه للتوقيع.');$('sign').href=j.signUrl;cart=[];$('otpbox').hidden=true;show('done');track('Purchase',{currency:'AED',value:value});
 if(window.gtag)gtag('event','conversion',{send_to:'AW-18248834697/8--aCKD_-sEcEIm93P1D',value:value,currency:'AED'})})}
-function run(job){var b=$('send');b.disabled=true;$('er').textContent='';job().catch(function(e){$('er').textContent=e.shown?e.message:'تعذّر الاتصال، تأكد من الإنترنت وحاول مرة أخرى.'}).then(function(){b.disabled=false;label()})}
+function run(job){var b=$('send');b.disabled=true;$('er').textContent='';job().catch(function(e){$('er').textContent=e.shown?e.message:'تعذّر الاتصال، تأكد من الإنترنت وحاول مرة أخرى.'}).then(function(){b.disabled=false;label();if($('er').textContent)$('er').scrollIntoView({behavior:'smooth',block:'center'})})}
 $('f').addEventListener('submit',function(e){e.preventDefault();run(function(){var phone=mobile();if(!phone)return Promise.resolve().then(function(){fail('يرجى إدخال رقم موبايل إماراتي صحيح (05XXXXXXXX)')});
 if(ticket&&ticketPhone===phone&&Date.now()-ticketAt<840000)return order(phone);
 if($('otpbox').hidden||otpPhone!==phone)return sendCode(phone);
