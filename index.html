@@ -41,6 +41,10 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 #cart{padding-bottom:90px}
 .way{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.way label{display:flex;gap:8px;align-items:center;border:1px solid #e3e1ea;border-radius:12px;padding:12px;margin:0}.way input{width:auto;margin:0}.link{background:none;border:0;color:#462bd4;text-decoration:underline;padding:4px 0}
 .ov{position:fixed;inset:0;background:rgba(20,18,46,.55);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}.ov[hidden]{display:none}.pop{position:relative;background:#fff;border-radius:22px;padding:24px 18px;width:100%;max-width:340px;text-align:center}.pop h3{margin:0 0 6px}.pop p{font-size:13px;color:#6b6880;margin:6px 0}.boxes{display:flex;gap:10px;justify-content:center;margin:16px 0}.boxes input{width:58px;height:64px;padding:0;margin:0;text-align:center;font-size:28px;font-weight:700;border:2px solid #dcd9e6;border-radius:14px}.boxes input:focus{border-color:#462bd4;outline:0}#oe{color:#b3261e;min-height:18px}#ok{width:100%;background:#462bd4;color:#fff;border:0;border-radius:99px;padding:14px;font:700 16px inherit;font-family:inherit}#ox{position:absolute;top:8px;left:12px;background:none;border:0;font-size:26px;color:#6b6880}
+.go.alt{display:block;width:100%;margin-top:10px;background:#fff;color:#462bd4;border:2px solid #462bd4;font-family:inherit;font-size:15px}
+.now{background:#f1eefc;border-radius:14px;padding:14px;margin:12px 0;font-weight:700}
+.steps{list-style:none;margin:14px 0;padding:0}.steps li{position:relative;padding:0 38px 22px 0;color:#9a97ab}.steps li::before{content:'';position:absolute;right:0;top:0;width:24px;height:24px;border-radius:50%;border:2px solid #dcd9e6;background:#fff;box-sizing:border-box}.steps li::after{content:'';position:absolute;right:11px;top:26px;bottom:2px;width:2px;background:#dcd9e6}.steps li:last-child::after{display:none}.steps li.done{color:#1d1a33}.steps li.done::before{content:'✓';background:#1a8f5a;border-color:#1a8f5a;color:#fff;text-align:center;line-height:20px;font-size:14px}.steps li.done::after{background:#1a8f5a}.steps li.cur{color:#462bd4;font-weight:700}.steps li.cur::before{border-color:#462bd4;border-width:7px}
+.ord{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid #eee;padding:12px 0;font:inherit;color:inherit}
 </style></head><body><div class="wrap">
 <main class="view on" id="home" style="padding:0">
 <header class="top"><div class="tiles" id="tiles"></div>
@@ -66,8 +70,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 <label for="nt">ملاحظات</label><textarea id="nt" rows="2"></textarea>
 <div id="sums"></div><button class="go" id="send">تأكيد الطلب وإصدار الفاتورة</button>
 <p class="unit" style="margin-top:8px">تصلك الفاتورة على واتساب للمراجعة والتوقيع، ثم ترسل لنا تصميمك.</p><div class="err" id="er"></div></form></section>
-<section class="view" id="done"><div class="box" style="text-align:center"><h2>تم استلام طلبك ✅</h2><p id="dm"></p><a class="go" id="sign" style="display:block">مراجعة وتوقيع الفاتورة</a></div></section>
-<section class="view" id="account"><h2>حسابي والمساعدة</h2><div class="box links">
+<section class="view" id="done"><div class="box" style="text-align:center"><h2>تم استلام طلبك ✅</h2><p id="dm"></p><a class="go" id="sign" style="display:block">مراجعة وتوقيع الفاتورة</a><button type="button" class="go alt" id="tgo">تتبع طلبي</button></div></section>
+<section class="view" id="trk"><h2>تتبع الطلب</h2><div class="box" id="tbody"></div></section>
+<section class="view" id="account"><h2>حسابي والمساعدة</h2><div class="box" id="mine" hidden></div><div class="box links">
 <a href="https://wa.me/971542503114">تواصل عبر واتساب</a><a href="tel:+971505405996">اتصل بنا: 0505405996</a><a href="/wholesale">طلبات الجملة والشركات</a><a href="/payment">الدفع</a><a href="/shipping-policy">التوصيل</a><a href="/return-policy">الإرجاع والاستبدال</a><a href="/privacy">الخصوصية</a><a href="/terms">الشروط والأحكام</a></div></section>
 </div>
 <div class="bar" id="bar"><div><small>المجموع</small><b id="bt"></b></div><button id="co">إتمام الشراء</button></div>
@@ -93,9 +98,18 @@ $('lines').innerHTML=cart.length?cart.map(function(c,i){var x=find(c);return '<d
 $('mall').style.display=cart.length?'':'none';$('cnt').textContent=n+' منتج';
 $('f').style.display=cart.length?'':'none';$('sums').innerHTML='<div class="sum"><span>المنتجات</span><span>'+money(sub())+'</span></div><div class="sum"><span>'+(pick()?'الاستلام من عجمان':'التوصيل')+'</span><span>'+fee()+'</span></div><div class="sum t"><span>المجموع</span><span>'+money(t)+' درهم</span></div>';
 $('bt').textContent=money(t)+' درهم';$('emc').textContent=$('em').value;$('bar').classList.toggle('on',n>0&&($('home').classList.contains('on')||$('cart').classList.contains('on')));if($('otpbox'))label()}
-function show(v){['home','cart','done','account'].forEach(function(i){$(i).classList.toggle('on',i===v)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===v)});draw();scrollTo(0,0)}
+var timer,tid='';
+function orders(){try{return JSON.parse(localStorage.getItem('igOrders')||'[]')}catch(e){return []}}
+function mine(){var o=orders();$('mine').hidden=!o.length;$('mine').innerHTML='<h3>طلباتي</h3>'+o.map(function(x){return '<button type="button" class="ord" data-t="'+esc(x.id)+'"><span>'+esc(x.no)+'</span><b>تتبع ‹</b></button>'}).join('')}
+function openTrack(id){tid=id;history.replaceState(null,'','#track='+id);$('tbody').innerHTML='<p>جاري التحميل…</p>';show('trk')}
+function load(){var id=tid;post({action:'web_track',id:id}).then(function(j){if(id!==tid)return;if(!j.ok){$('tbody').innerHTML='<p>'+esc(j.error||'تعذّر جلب حالة الطلب')+'</p>';return}
+var names=['استلمنا طلبك','توقيع الفاتورة','التصميم','الطباعة',j.pickup?'جاهز للاستلام من عجمان':'مع التوصيل',j.pickup?'تم الاستلام':'تم التسليم'];
+var now={1:'بانتظار توقيعك على الفاتورة لنبدأ العمل.',2:j.status==='waiting_approval'?'أرسلنا لك التصميم على واتساب، بانتظار موافقتك.':j.status==='waiting_payment'?'بانتظار الدفع لنكمل طلبك.':'عم نجهّز تصميمك. إذا عندك ملف جاهز ابعتلنا ياه على واتساب.',3:'طلبك بالمطبعة وعم ينطبع.',4:j.pickup?'طلبك جاهز، فيك تستلمه من عجمان.':'طلبك بالطريق إليك.',5:'طلبك وصل. شكراً لثقتك 🌟'}[j.stage];
+$('tbody').innerHTML='<b>فاتورة '+esc(j.invoiceNumber)+'</b><p>'+j.items.map(function(i){return esc(i.name)+' ×'+i.count}).join('<br>')+'</p><p>المجموع '+money(j.total)+' درهم'+(j.paid?' · مدفوعة ✅':'')+'</p>'+(j.cancelled?'<div class="now">هذا الطلب ملغى. راسلنا على واتساب إذا في استفسار.</div>':'<div class="now">'+now+'</div><ol class="steps">'+names.map(function(n,i){return '<li class="'+(i<j.stage||j.stage===5?'done':i===j.stage?'cur':'')+'">'+n+'</li>'}).join('')+'</ol>'+(j.stage===1?'<a class="go" style="display:block" href="'+esc(j.signUrl)+'">مراجعة وتوقيع الفاتورة</a>':''))+'<button type="button" class="go alt" id="copy">نسخ رابط التتبع</button><a class="go alt" style="text-align:center" href="https://wa.me/971542503114?text='+encodeURIComponent('استفسار عن الطلب '+j.invoiceNumber)+'">اسألنا على واتساب</a>'}).catch(function(){if(id===tid&&!$('tbody').querySelector('.steps'))$('tbody').innerHTML='<p>تعذّر الاتصال، رح نحاول مرة ثانية.</p>'})}
+function show(v){['home','cart','done','trk','account'].forEach(function(i){$(i).classList.toggle('on',i===v)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===v)});draw();clearInterval(timer);if(v==='trk'){load();timer=setInterval(function(){if(!document.hidden)load()},30000)}if(v==='account')mine();scrollTo(0,0)}
 function track(n,d){if(window.fbq)fbq('track',n,d)}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.id==='tgo'){openTrack(tid);return}if(b.dataset.t){openTrack(b.dataset.t);return}if(b.id==='copy'){navigator.clipboard.writeText(location.origin+'/#track='+tid).then(function(){b.textContent='تم النسخ ✓'});return}
 if(b.id==='co'){if($('cart').classList.contains('on')){if(!$('send').disabled)$('f').requestSubmit()}else{show('cart');track('InitiateCheckout',{currency:'AED',value:sub()+fee()})}}
 else if(b.dataset.c){cat=b.dataset.c;tiles();grid()}
 else if(b.classList.contains('add')){var a=b.closest('.card'),p=P.filter(function(x){return x.id===a.dataset.id})[0],s=a.querySelector('select'),v=s?s.value:p.variants[0].id,l=cart.filter(function(c){return c.id===p.id&&c.v===v})[0];if(l)l.n=Math.min(50,l.n+1);else cart.push({id:p.id,v:v,n:1});track('AddToCart',{content_ids:[p.id],currency:'AED',value:find({id:p.id,v:v}).v.price});b.textContent='تمت الإضافة ✓';setTimeout(function(){b.textContent='أضف للعربة'},900);draw()}
@@ -114,7 +128,7 @@ function clearBoxes(){box.forEach(function(i){i.value=''});box[0].focus()}
 function sendCode(phone){return post({action:'web_otp_send',phone:phone}).then(function(j){if(!j.ok)fail(j.error||'تعذّر إرسال الرمز، راسلنا على واتساب.');otpPhone=phone;$('otpbox').hidden=false;$('oe').textContent='';
 $('oi').textContent=j.via==='text'?'إذا لم يصلك الرمز: ابعت «مرحبا» على واتساب 0542503114 ثم اضغط إعادة الإرسال.':'أدخل الرمز المرسل على واتساب إلى '+$('ph').value;clearBoxes()})}
 function order(phone){var value=sub()+fee();return post({action:'web_order',name:$('nm').value,phone:phone,ticket:ticket,pickup:pick(),address:pick()?'':$('em').value+' - '+$('ad').value,notes:$('nt').value,items:cart.map(function(c){return {id:c.id,variant:c.v,count:c.n}})}).then(function(j){if(!j.ok){if(j.code==='OTP')ticket='';fail(j.error||'تعذّر إرسال الطلب، راسلنا على واتساب.')}
-$('dm').textContent='رقم الفاتورة '+j.invoiceNumber+' · المجموع '+money(j.total)+' درهم. '+(j.sent?'أرسلناها إلى واتساب.':'افتح الرابط أدناه للتوقيع.');$('sign').href=j.signUrl;cart=[];$('otpbox').hidden=true;show('done');track('Purchase',{currency:'AED',value:value});
+$('dm').textContent='رقم الفاتورة '+j.invoiceNumber+' · المجموع '+money(j.total)+' درهم. '+(j.sent?'أرسلناها إلى واتساب.':'افتح الرابط أدناه للتوقيع.');$('sign').href=j.signUrl;cart=[];$('otpbox').hidden=true;tid=j.trackId||'';$('tgo').hidden=!tid;if(tid){try{localStorage.setItem('igOrders',JSON.stringify([{id:tid,no:j.invoiceNumber}].concat(orders()).slice(0,10)))}catch(e){}}show('done');track('Purchase',{currency:'AED',value:value});
 if(window.gtag)gtag('event','conversion',{send_to:'AW-18248834697/8--aCKD_-sEcEIm93P1D',value:value,currency:'AED'})})}
 var busy=false;
 function run(job){if(busy)return;busy=true;var bs=[$('send'),$('ok'),$('re')];bs.forEach(function(b){b.disabled=true});$('er').textContent='';$('oe').textContent='';
@@ -133,7 +147,8 @@ $('ox').addEventListener('click',function(){$('otpbox').hidden=true});
 $('re').addEventListener('click',function(){run(function(){return sendCode(otpPhone)})});
 document.querySelectorAll('input[name="way"]').forEach(function(r){r.addEventListener('change',function(){$('adbox').hidden=pick();$('ad').required=!pick();draw()})});
 tiles();grid();draw();label();
-if(location.hash==='#cart')show('cart');
+function fromHash(){if(location.hash==='#cart')show('cart');var m=location.hash.match(/^#track=([A-Za-z0-9_-]+)$/);if(m&&(tid!==m[1]||!$('trk').classList.contains('on')))openTrack(m[1])}
+window.addEventListener('hashchange',fromHash);fromHash();
 })();
 </script>
 <script src="/offer.js" defer></script>
