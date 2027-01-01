@@ -38,7 +38,7 @@
    "id": "premium-cards",
    "name": "بطاقات أعمال UV",
    "cat": "cards",
-   "img": "/img/lp/premium.jpg",
+   "img": "/img/g/premium-cards-1.jpg",
    "unit": "",
    "url": "",
    "variants": [
@@ -62,9 +62,10 @@
     }
    ],
    "images": [
-    "/img/lp/premium.jpg",
     "/img/g/premium-cards-1.jpg",
-    "/img/g/premium-cards-2.jpg"
+    "/img/g/premium-cards-2.jpg",
+    "/img/g/premium-cards-3.jpg",
+    "/img/g/premium-cards-4.jpg"
    ]
   },
   {
@@ -201,6 +202,27 @@
     "/img/g/bill-books-2.jpg",
     "/img/g/bill-books-3.jpg",
     "/img/g/bill-books-4.jpg"
+   ]
+  },
+  {
+   "id": "kraft-bags",
+   "name": "أكياس كرافت مطبوعة",
+   "cat": "ads",
+   "img": "/img/g/kraft-bags-1.jpg",
+   "unit": "1000 كيس · 22×27×10 سم",
+   "url": "",
+   "variants": [
+    {
+     "id": "22x27x10",
+     "name": "1000 كيس · 22×27×10 سم",
+     "size": "(W)22×(H)27×(G)10 cm",
+     "price": 1100
+    }
+   ],
+   "images": [
+    "/img/g/kraft-bags-1.jpg",
+    "/img/g/kraft-bags-2.jpg",
+    "/img/g/kraft-bags-3.jpg"
    ]
   }
  ]
