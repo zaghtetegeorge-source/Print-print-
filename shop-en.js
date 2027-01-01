@@ -372,6 +372,10 @@ A5 · 10 دفاتر=A5 · 10 books
 وفيديوهات إعلانية=and promo videos
 إدارة صفحات التواصل الاجتماعي=Social media page management
 تصميم المواقع الإلكترونية=Website design
+عناويني المحفوظة=My saved addresses
+➕ أضف عنوان جديد=➕ Add new address
+💾 حفظ العنوان=💾 Save address
+يرجى إدخال المنطقة واسم البناء=Enter the area and building
 تصفح المنتجات=Browse products
 استفسار عن خدماتنا عبر واتساب=Ask about our services on WhatsApp
 `;
