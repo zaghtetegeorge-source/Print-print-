@@ -7,6 +7,7 @@
     t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
   }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', PIXEL);
+  fbq('init', '1672934084059424'); // second pixel George added (Jan 2027): every event goes to both
   fbq('track', 'PageView');
 
   // Product pages → ViewContent
