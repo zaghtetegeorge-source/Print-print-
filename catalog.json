@@ -92,7 +92,7 @@
    "id": "brochures",
    "name": "بروشور مطوي A4",
    "cat": "ads",
-   "img": "/img/lp/brochures.jpg",
+   "img": "/img/g/brochures--a4-2fold-1.jpg",
    "unit": "1000 نسخة",
    "url": "",
    "variants": [
@@ -100,14 +100,28 @@
      "id": "a4-3fold",
      "name": "A4 طيّتين (3 Fold)",
      "size": "210×297 مم",
-     "price": 364
+     "price": 364,
+     "images": [
+      "/img/g/brochures--a4-3fold-1.jpg",
+      "/img/g/brochures--a4-3fold-2.jpg"
+     ]
     },
     {
      "id": "a4-2fold",
      "name": "A4 طيّة واحدة بشكل دفتر (2 Fold)",
      "size": "210×297 مم",
-     "price": 364
+     "price": 364,
+     "images": [
+      "/img/g/brochures--a4-2fold-1.jpg",
+      "/img/g/brochures--a4-2fold-2.jpg"
+     ]
     }
+   ],
+   "images": [
+    "/img/g/brochures--a4-2fold-1.jpg",
+    "/img/g/brochures--a4-2fold-2.jpg",
+    "/img/g/brochures--a4-3fold-1.jpg",
+    "/img/g/brochures--a4-3fold-2.jpg"
    ]
   },
   {
