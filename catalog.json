@@ -10,7 +10,7 @@
    "id": "business-cards",
    "name": "بطاقات أعمال 350 غرام",
    "cat": "cards",
-   "img": "/img/lp/cards-80.jpg",
+   "img": "/img/g/business-cards-1.jpg",
    "unit": "",
    "url": "",
    "variants": [
@@ -26,6 +26,12 @@
      "size": "9×5.5 سم",
      "price": 65
     }
+   ],
+   "images": [
+    "/img/g/business-cards-1.jpg",
+    "/img/g/business-cards-2.jpg",
+    "/img/g/business-cards-3.jpg",
+    "/img/g/business-cards-4.jpg"
    ]
   },
   {
@@ -54,13 +60,18 @@
      "size": "9×5.5 سم",
      "price": 240
     }
+   ],
+   "images": [
+    "/img/lp/premium.jpg",
+    "/img/g/premium-cards-1.jpg",
+    "/img/g/premium-cards-2.jpg"
    ]
   },
   {
    "id": "flyers",
    "name": "منشور إعلاني A5 بوجهين",
    "cat": "ads",
-   "img": "/img/lp/flyers.jpg",
+   "img": "/img/g/flyers-1.jpg",
    "unit": "1000 نسخة",
    "url": "",
    "variants": [
@@ -70,6 +81,11 @@
      "size": "148.5×210 مم",
      "price": 210
     }
+   ],
+   "images": [
+    "/img/g/flyers-1.jpg",
+    "/img/g/flyers-2.jpg",
+    "/img/g/flyers-3.jpg"
    ]
   },
   {
@@ -136,7 +152,7 @@
    "id": "letterhead",
    "name": "ورق مراسلات رسمي A4",
    "cat": "office",
-   "img": "/img/lp/letterhead.jpg",
+   "img": "/img/g/letterhead-1.jpg",
    "unit": "",
    "url": "",
    "variants": [
@@ -146,13 +162,16 @@
      "size": "210×297 مم",
      "price": 198
     }
+   ],
+   "images": [
+    "/img/g/letterhead-1.jpg"
    ]
   },
   {
    "id": "bill-books",
    "name": "دفاتر فواتير وإيصالات A5",
    "cat": "office",
-   "img": "/img/lp/bill-books.jpg",
+   "img": "/img/g/bill-books-1.jpg",
    "unit": "10 دفاتر",
    "url": "",
    "variants": [
@@ -162,6 +181,12 @@
      "size": "148.5×210 مم",
      "price": 240
     }
+   ],
+   "images": [
+    "/img/g/bill-books-1.jpg",
+    "/img/g/bill-books-2.jpg",
+    "/img/g/bill-books-3.jpg",
+    "/img/g/bill-books-4.jpg"
    ]
   }
  ]
