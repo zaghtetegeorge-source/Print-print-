@@ -1,6 +1,6 @@
 /* Infinity Graphic – personalised 30-minute offer */
 (function () {
-  var L = window.IGL || 'ar', CAT = window.IGCAT || {}, WA = '971542503114';
+  var L = window.IGL || 'ar', CAT = window.IGCAT || {}, WA = '971505405996';
   var KEY = 'igOffer', DIS = 'igOfferDismissed', MIN = 30;
   var AR = L === 'ar';
   var LOG = window.IG_LOG_URL || '';

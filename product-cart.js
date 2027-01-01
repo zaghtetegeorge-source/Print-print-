@@ -8,7 +8,7 @@
   document.head.appendChild(css);
   var nav = document.createElement('nav');
   nav.className = 'pc-nav';
-  nav.innerHTML = '<a href="/">الرئيسية</a><a href="/#cart">🛒 العربة</a><a href="https://wa.me/971542503114">واتساب</a>';
+  nav.innerHTML = '<a href="/">الرئيسية</a><a href="/#cart">🛒 العربة</a><a href="https://wa.me/971505405996">واتساب</a>';
   document.body.appendChild(nav);
   if (!order) return;
   fetch('/catalog.json').then(function (r) { return r.json(); }).then(function (cat) {
