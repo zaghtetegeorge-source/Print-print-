@@ -402,6 +402,9 @@ A5 · 10 دفاتر=A5 · 10 books
 أرسل لنا شعارك واكتب المواصفات المطلوبة، ونعدّ التصميم ونرسله لك للاعتماد. رسوم التصميم الجديد 50 درهماً لكل منتج.=Send us your logo and describe what you need. We prepare the design and send it for your approval. A new design costs 50 AED per product.
 عند عدم توفر تصميم جاهز تُضاف رسوم تصميم 50 درهماً لكل منتج.=Without a ready design, a 50 AED design fee is added per product.
 تصميم جديد=New design
+حسناً=OK
+يرجى تعبئة الحقل المطلوب=Please fill in the required field
+يرجى التأكد من صحة الحقل=Please check this field
 تصفح المنتجات=Browse products
 استفسار عن خدماتنا عبر واتساب=Ask about our services on WhatsApp
 `;

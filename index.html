@@ -406,4 +406,13 @@ intro();window.addEventListener('hashchange',fromHash);fromHash();if(!location.h
 })();
 </script>
 <script>(function(){var en=false;try{en=localStorage.getItem('igLang')==='en'}catch(e){}var b=document.getElementById('lang');if(en){b.querySelector('span').textContent='العربية';var x=document.createElement('script');x.src='/shop-en.js';document.body.appendChild(x)}b.addEventListener('click',function(){try{localStorage.setItem('igLang',en?'ar':'en')}catch(e){}location.reload()})})();</script>
+<div id="errpop" hidden role="alertdialog" aria-modal="true"><div><div class="ei">⚠️</div><p id="errtxt"></p><button type="button" id="errok">حسناً</button></div></div>
+<style>#errpop{position:fixed;inset:0;z-index:3000;background:rgba(15,16,40,.55);display:flex;align-items:center;justify-content:center;padding:24px}#errpop[hidden]{display:none}#errpop>div{background:#fff;border-radius:20px;padding:22px 20px;width:100%;max-width:330px;text-align:center}#errpop .ei{font-size:38px}#errtxt{font-size:16px;font-weight:700;color:#1a1c3a;margin:10px 0 18px;line-height:1.7}#errok{width:100%;border:0;border-radius:999px;background:#4a2bd4;color:#fff;font:700 16px inherit;font-family:inherit;padding:13px}
+#amsg,#dmsg,#er,#ler,#oe,#serr{display:none!important}</style>
+<script>(function(){var p=document.getElementById('errpop'),t=document.getElementById('errtxt');
+function show(m){if(!m)return;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();t.textContent=m;p.hidden=false}
+['amsg','dmsg','er','ler','oe','serr'].forEach(function(id){var el=document.getElementById(id);if(el)new MutationObserver(function(){show(el.textContent.trim())}).observe(el,{childList:true,characterData:true,subtree:true})});
+document.getElementById('errok').onclick=function(){p.hidden=true};
+var asked=false;document.addEventListener('invalid',function(e){e.preventDefault();if(asked)return;asked=true;setTimeout(function(){asked=false},50);var f=e.target,l=f.closest('label')||document.querySelector('label[for="'+f.id+'"]');var n=l?l.childNodes[0].textContent.trim():'';show((f.validity.valueMissing?'يرجى تعبئة الحقل المطلوب':'يرجى التأكد من صحة الحقل')+(n?': '+n:''))},true);
+})();</script>
 </body></html>
