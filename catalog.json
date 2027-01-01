@@ -8,253 +8,111 @@
  "products": [
   {
    "id": "business-cards",
-   "name": "بطاقات أعمال",
+   "name": "بطاقات أعمال 350 غرام",
    "cat": "cards",
    "img": "/img/lp/cards-80.jpg",
-   "unit": "1000 بطاقة",
-   "url": "/print/business-cards",
+   "unit": "",
+   "url": "",
    "variants": [
     {
      "id": "matt-350",
-     "name": "ورق 350 غرام · تغليف مطفي",
+     "name": "1000 كارد",
      "size": "9×5.5 سم",
-     "price": 80.0
+     "price": 84
     },
     {
-     "id": "matt-400",
-     "name": "ورق 400 غرام · تغليف مطفي",
+     "id": "matt-350-500",
+     "name": "500 كارد",
      "size": "9×5.5 سم",
-     "price": 102.9
-    },
-    {
-     "id": "glossy-400",
-     "name": "ورق 400 غرام · تغليف لامع",
-     "size": "9×5.5 سم",
-     "price": 102.9
-    },
-    {
-     "id": "art-400",
-     "name": "ورق آرت 400 غرام · دون تغليف",
-     "size": "9×5.5 سم",
-     "price": 60.9
-    }
-   ]
-  },
-  {
-   "id": "gloss-cards",
-   "name": "بطاقات أعمال لامعة",
-   "cat": "cards",
-   "img": "/img/lp/cards-gloss.jpg",
-   "unit": "1000 بطاقة",
-   "url": "/print/premium-business-cards",
-   "variants": [
-    {
-     "id": "rc-glossy-400",
-     "name": "زوايا دائرية · لامع 400 غرام",
-     "size": "9×5.5 سم",
-     "price": 126.0
-    },
-    {
-     "id": "rc-pet-glossy-760",
-     "name": "بلاستيك PET لامع 760 ميكرون · زوايا دائرية",
-     "size": "9×5.5 سم",
-     "price": 319.2
+     "price": 65
     }
    ]
   },
   {
    "id": "premium-cards",
-   "name": "بطاقات أعمال فاخرة",
+   "name": "بطاقات أعمال UV",
    "cat": "cards",
    "img": "/img/lp/premium.jpg",
-   "unit": "1000 بطاقة",
-   "url": "/print/premium-business-cards",
+   "unit": "",
+   "url": "",
    "variants": [
     {
-     "id": "rc-matt-400",
-     "name": "زوايا دائرية · مطفي 400 غرام",
+     "id": "uv-400",
+     "name": "400 غرام UV · 1000 كارد",
      "size": "9×5.5 سم",
-     "price": 126.0
+     "price": 223
     },
     {
-     "id": "spotuv-matt-400",
-     "name": "ورنيش موضعي (Spot UV) · مطفي 400 غرام",
+     "id": "uv-760",
+     "name": "760 مايكرون UV · 1000 كارد",
      "size": "9×5.5 سم",
-     "price": 220.5
+     "price": 280
     },
     {
-     "id": "die-cut-matt-400",
-     "name": "قص بالشكل المخصص · مطفي 400 غرام",
-     "size": "حسب التصميم",
-     "price": 216.3
-    },
-    {
-     "id": "rc-spotuv-matt-400",
-     "name": "زوايا دائرية · ورنيش موضعي · مطفي 400 غرام",
+     "id": "uv-760-500",
+     "name": "760 مايكرون UV · 500 كارد",
      "size": "9×5.5 سم",
-     "price": 243.6
-    },
-    {
-     "id": "goldfoil-matt-400",
-     "name": "طباعة ذهبية (Gold Foil) · مطفي 400 غرام",
-     "size": "9×5.5 سم",
-     "price": 312.9
-    },
-    {
-     "id": "die-cut-spotuv-400",
-     "name": "قص مخصص · ورنيش موضعي · مطفي 400 غرام",
-     "size": "حسب التصميم",
-     "price": 317.1
-    },
-    {
-     "id": "rc-goldfoil-matt-400",
-     "name": "زوايا دائرية · طباعة ذهبية · مطفي 400 غرام",
-     "size": "9×5.5 سم",
-     "price": 338.1
-    },
-    {
-     "id": "goldfoil-spotuv-400",
-     "name": "طباعة ذهبية + ورنيش موضعي · مطفي 400 غرام",
-     "size": "9×5.5 سم",
-     "price": 382.2
-    },
-    {
-     "id": "rc-spotuv-velvet-760",
-     "name": "تغليف مخملي 760 ميكرون · ورنيش موضعي · زوايا دائرية",
-     "size": "9×5.5 سم",
-     "price": 388.5
-    },
-    {
-     "id": "rc-goldfoil-spotuv-400",
-     "name": "زوايا دائرية · طباعة ذهبية + ورنيش موضعي",
-     "size": "9×5.5 سم",
-     "price": 405.3
-    },
-    {
-     "id": "die-cut-goldfoil-spotuv-400",
-     "name": "قص مخصص · طباعة ذهبية + ورنيش موضعي",
-     "size": "حسب التصميم",
-     "price": 474.6
-    },
-    {
-     "id": "rc-goldfoil-pet-760",
-     "name": "PET لامع 760 ميكرون · طباعة ذهبية · زوايا دائرية",
-     "size": "9×5.5 سم",
-     "price": 598.5
+     "price": 240
     }
    ]
   },
   {
    "id": "flyers",
-   "name": "فلايرز",
+   "name": "فلاير A5 وجهين",
    "cat": "ads",
    "img": "/img/lp/flyers.jpg",
    "unit": "1000 نسخة",
-   "url": "/print/flyers",
+   "url": "",
    "variants": [
     {
-     "id": "a6",
-     "name": "A6",
-     "size": "105×148.5 مم",
-     "price": 98.7
-    },
-    {
-     "id": "b6",
-     "name": "B6",
-     "size": "120×170 مم",
-     "price": 115.5
-    },
-    {
      "id": "a5",
-     "name": "A5",
+     "name": "A5 وجهين",
      "size": "148.5×210 مم",
-     "price": 197.4
-    },
-    {
-     "id": "b5",
-     "name": "B5",
-     "size": "170×240 مم",
-     "price": 231.0
-    },
-    {
-     "id": "a4",
-     "name": "A4",
-     "size": "210×297 مم",
-     "price": 394.8
-    },
-    {
-     "id": "b4",
-     "name": "B4",
-     "size": "240×340 مم",
-     "price": 459.9
-    },
-    {
-     "id": "a3",
-     "name": "A3",
-     "size": "297×420 مم",
-     "price": 787.5
-    },
-    {
-     "id": "b3",
-     "name": "B3",
-     "size": "340×480 مم",
-     "price": 919.8
+     "price": 210
     }
    ]
   },
   {
    "id": "brochures",
-   "name": "بروشورات مطوية",
+   "name": "بروشور A4",
    "cat": "ads",
    "img": "/img/lp/brochures.jpg",
    "unit": "1000 نسخة",
-   "url": "/print/brochures",
+   "url": "",
    "variants": [
     {
-     "id": "a4",
-     "name": "A4",
+     "id": "a4-3fold",
+     "name": "A4 طيّتين (3 Fold)",
      "size": "210×297 مم",
-     "price": 350
+     "price": 364
     },
     {
-     "id": "b4",
-     "name": "B4",
-     "size": "240×340 مم",
-     "price": 527.1
-    },
-    {
-     "id": "a3",
-     "name": "A3",
-     "size": "297×420 مم",
-     "price": 854.7
-    },
-    {
-     "id": "b3",
-     "name": "B3",
-     "size": "340×480 مم",
-     "price": 987.0
+     "id": "a4-2fold",
+     "name": "A4 طيّة وحدة متل الدفتر (2 Fold)",
+     "size": "210×297 مم",
+     "price": 364
     }
    ]
   },
   {
    "id": "stickers",
-   "name": "ستيكرات",
+   "name": "ستيكرات 5×5",
    "cat": "ads",
    "img": "/img/lp/stickers.jpg",
    "unit": "",
-   "url": "/print/stickers",
+   "url": "",
    "variants": [
     {
      "id": "square-5x5",
-     "name": "مربّع 5×5 سم",
+     "name": "شكل مربّع",
      "size": "5×5 سم",
-     "price": 120.0
+     "price": 132
     },
     {
-     "id": "round-5x5",
-     "name": "دائري 5×5 سم",
+     "id": "diecut-5x5",
+     "name": "شكل مقصوص",
      "size": "5×5 سم",
-     "price": 145.0
+     "price": 145
     }
    ]
   },
@@ -270,103 +128,39 @@
      "id": "std",
      "name": "85×200 سم",
      "size": "",
-     "price": 210
+     "price": 230
     }
    ]
   },
   {
    "id": "letterhead",
-   "name": "ورق رسمي",
+   "name": "ليتر هيد A4",
    "cat": "office",
    "img": "/img/lp/letterhead.jpg",
    "unit": "",
-   "url": "/print/letterhead",
+   "url": "",
    "variants": [
-    {
-     "id": "a6",
-     "name": "A6",
-     "size": "105×148.5 مم",
-     "price": 56.7
-    },
-    {
-     "id": "a5",
-     "name": "A5",
-     "size": "148.5×210 مم",
-     "price": 115.5
-    },
     {
      "id": "a4",
      "name": "A4",
      "size": "210×297 مم",
-     "price": 231.0
+     "price": 198
     }
    ]
   },
   {
    "id": "bill-books",
-   "name": "دفاتر فواتير وسندات",
+   "name": "دفاتر فواتير وإيصالات A5",
    "cat": "office",
    "img": "/img/lp/bill-books.jpg",
-   "unit": "",
-   "url": "/print/bill-books",
+   "unit": "10 دفاتر",
+   "url": "",
    "variants": [
-    {
-     "id": "a6",
-     "name": "A6",
-     "size": "105×148.5 مم",
-     "price": 214.2
-    },
-    {
-     "id": "b6",
-     "name": "B6",
-     "size": "120×170 مم",
-     "price": 214.2
-    },
     {
      "id": "a5",
-     "name": "A5",
+     "name": "A5 · 10 دفاتر",
      "size": "148.5×210 مم",
-     "price": 252.0
-    },
-    {
-     "id": "b5",
-     "name": "B5",
-     "size": "170×240 مم",
-     "price": 252.0
-    },
-    {
-     "id": "a4",
-     "name": "A4",
-     "size": "210×297 مم",
-     "price": 321.3
-    },
-    {
-     "id": "b4",
-     "name": "B4",
-     "size": "240×340 مم",
-     "price": 321.3
-    }
-   ]
-  },
-  {
-   "id": "table-mats",
-   "name": "مفارش طاولات",
-   "cat": "food",
-   "img": "/img/lp/table-mats.jpg",
-   "unit": "",
-   "url": "/print/table-mats",
-   "variants": [
-    {
-     "id": "a3",
-     "name": "A3",
-     "size": "300×420 مم",
-     "price": 401.1
-    },
-    {
-     "id": "b3",
-     "name": "B3",
-     "size": "340×480 مم",
-     "price": 411.6
+     "price": 240
     }
    ]
   }
