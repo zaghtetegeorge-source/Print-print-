@@ -205,6 +205,27 @@
    ]
   },
   {
+   "id": "envelopes",
+   "name": "ظروف DL مطبوعة",
+   "cat": "office",
+   "img": "/img/g/envelopes-1.jpg",
+   "unit": "1000 ظرف · DL",
+   "url": "",
+   "variants": [
+    {
+     "id": "dl",
+     "name": "1000 ظرف · DL",
+     "size": "110×220 مم",
+     "price": 518
+    }
+   ],
+   "images": [
+    "/img/g/envelopes-1.jpg",
+    "/img/g/envelopes-2.jpg",
+    "/img/g/envelopes-3.jpg"
+   ]
+  },
+  {
    "id": "kraft-bags",
    "name": "أكياس كرافت مطبوعة",
    "cat": "ads",
