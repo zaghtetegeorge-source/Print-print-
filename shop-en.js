@@ -397,6 +397,11 @@ A5 · 10 دفاتر=A5 · 10 books
 10 دراهم لتأكيد الطلب، أو نصف القيمة إذا تجاوز الطلب 300 درهم. ولا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم.=10 AED to confirm the order, or half the amount for orders above 300 AED. Printing happens only after full payment and design approval.
 سنتواصل معكم عبر واتساب لبدء تنفيذ الطلب. لا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم.=We will contact you on WhatsApp to start your order. Printing happens only after full payment and design approval.
 تم استلام طلبكم وتوقيعكم بنجاح، وسيتواصل معكم فريقنا عبر واتساب لبدء تنفيذ الطلب. لا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم.=We received your order and signature. Our team will contact you on WhatsApp to start it. Printing happens only after full payment and design approval.
+رسوم تصميم جديد=New design fee
++50 درهم=+50 AED
+أرسل لنا شعارك واكتب المواصفات المطلوبة، ونعدّ التصميم ونرسله لك للاعتماد. رسوم التصميم الجديد 50 درهماً لكل منتج.=Send us your logo and describe what you need. We prepare the design and send it for your approval. A new design costs 50 AED per product.
+عند عدم توفر تصميم جاهز تُضاف رسوم تصميم 50 درهماً لكل منتج.=Without a ready design, a 50 AED design fee is added per product.
+تصميم جديد=New design
 تصفح المنتجات=Browse products
 استفسار عن خدماتنا عبر واتساب=Ask about our services on WhatsApp
 `;
