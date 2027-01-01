@@ -8,64 +8,82 @@
  "products": [
   {
    "id": "business-cards",
-   "name": "بطاقات أعمال 350 غرام",
+   "name": "بطاقات أعمال",
    "cat": "cards",
-   "img": "/img/g/business-cards-1.jpg",
+   "img": "/img/g/business-cards--gsm350-1.jpg",
    "unit": "",
    "url": "",
    "variants": [
     {
-     "id": "matt-350",
-     "name": "1000 بطاقة",
+     "id": "gsm350",
+     "name": "350 غرام · 1000 بطاقة",
      "size": "9×5.5 سم",
-     "price": 84
+     "price": 86,
+     "images": [
+      "/img/g/business-cards--gsm350-1.jpg",
+      "/img/g/business-cards--gsm350-2.jpg",
+      "/img/g/business-cards--gsm350-3.jpg"
+     ]
     },
     {
-     "id": "matt-350-500",
-     "name": "500 بطاقة",
+     "id": "gsm400",
+     "name": "400 غرام · 1000 بطاقة",
      "size": "9×5.5 سم",
-     "price": 65
+     "price": 113,
+     "images": [
+      "/img/g/business-cards--gsm400-1.jpg",
+      "/img/g/business-cards--gsm400-2.jpg"
+     ]
     }
    ],
    "images": [
-    "/img/g/business-cards-1.jpg",
-    "/img/g/business-cards-2.jpg",
-    "/img/g/business-cards-3.jpg",
-    "/img/g/business-cards-4.jpg"
+    "/img/g/business-cards--gsm350-1.jpg",
+    "/img/g/business-cards--gsm350-2.jpg",
+    "/img/g/business-cards--gsm350-3.jpg",
+    "/img/g/business-cards--gsm400-1.jpg",
+    "/img/g/business-cards--gsm400-2.jpg"
    ]
   },
   {
    "id": "premium-cards",
-   "name": "بطاقات أعمال UV",
+   "name": "بطاقات أعمال فاخرة",
    "cat": "cards",
-   "img": "/img/g/premium-cards-1.jpg",
+   "img": "/img/g/premium-cards--diecut-400-1.jpg",
    "unit": "",
    "url": "",
    "variants": [
     {
      "id": "uv-400",
-     "name": "400 غرام UV · 1000 بطاقة",
+     "name": "400 غرام UV · زوايا دائرية · 1000 بطاقة",
      "size": "9×5.5 سم",
-     "price": 223
+     "price": 220,
+     "images": [
+      "/img/g/premium-cards--uv-400-1.jpg"
+     ]
     },
     {
      "id": "uv-760",
-     "name": "760 مايكرون UV · 1000 بطاقة",
+     "name": "760 مايكرون UV · زوايا دائرية · 1000 بطاقة",
      "size": "9×5.5 سم",
-     "price": 280
+     "price": 280,
+     "images": [
+      "/img/g/premium-cards--uv-760-1.jpg"
+     ]
     },
     {
-     "id": "uv-760-500",
-     "name": "760 مايكرون UV · 500 بطاقة",
-     "size": "9×5.5 سم",
-     "price": 240
+     "id": "diecut-400",
+     "name": "400 غرام · قصّة خاصة (Die Cut) · 1000 بطاقة",
+     "size": "",
+     "price": 220,
+     "images": [
+      "/img/g/premium-cards--diecut-400-1.jpg"
+     ]
     }
    ],
    "images": [
-    "/img/g/premium-cards-1.jpg",
-    "/img/g/premium-cards-2.jpg",
-    "/img/g/premium-cards-3.jpg",
-    "/img/g/premium-cards-4.jpg"
+    "/img/g/premium-cards--diecut-400-1.jpg",
+    "/img/g/premium-cards--uv-400-1.jpg",
+    "/img/g/premium-cards--uv-760-1.jpg"
    ]
   },
   {
