@@ -216,7 +216,8 @@
      "id": "dl",
      "name": "1000 ظرف · DL",
      "size": "110×220 مم",
-     "price": 518
+     "price": 518,
+     "nodisc": true
     }
    ],
    "images": [
