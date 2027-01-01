@@ -387,6 +387,16 @@ A5 · 10 دفاتر=A5 · 10 books
 تعذّر تحميل الخريطة. يمكنكم إرسال موقعكم عبر واتساب.=Could not load the map. Send your location on WhatsApp.
 ◎ موقعي الحالي=◎ My location
 تأكيد الموقع=Confirm location
+أضيفوا اسم البناء ورقم الشقة ثم اضغطوا «حفظ البيانات»=Add the building name and flat number, then press Save details
+بعد تثبيت الطلب نتواصل معكم عبر واتساب لبدء تنفيذه.=Once the order is confirmed, we contact you on WhatsApp to start it.
+إعداد التصميم وإرسال النموذج إليكم للموافقة.=We prepare the design and send you a proof to approve.
+سداد كامل المبلغ المتبقي بعد الموافقة على التصميم.=Pay the remaining amount after approving the design.
+لا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم=Printing happens only after full payment and design approval
+لا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم.=Printing happens only after full payment and design approval.
+ولا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم.=Printing happens only after full payment and design approval.
+10 دراهم لتأكيد الطلب، أو نصف القيمة إذا تجاوز الطلب 300 درهم. ولا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم.=10 AED to confirm the order, or half the amount for orders above 300 AED. Printing happens only after full payment and design approval.
+سنتواصل معكم عبر واتساب لبدء تنفيذ الطلب. لا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم.=We will contact you on WhatsApp to start your order. Printing happens only after full payment and design approval.
+تم استلام طلبكم وتوقيعكم بنجاح، وسيتواصل معكم فريقنا عبر واتساب لبدء تنفيذ الطلب. لا تتم الطباعة إلا بعد سداد كامل المبلغ والموافقة على التصميم.=We received your order and signature. Our team will contact you on WhatsApp to start it. Printing happens only after full payment and design approval.
 تصفح المنتجات=Browse products
 استفسار عن خدماتنا عبر واتساب=Ask about our services on WhatsApp
 `;
