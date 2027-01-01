@@ -380,6 +380,13 @@ A5 · 10 دفاتر=A5 · 10 books
 يرجى إدخال المنطقة واسم البناء=Enter the area and building
 يجب دفع مبلغ مقدم لبدء تنفيذ الطلب=A deposit is required to start your order
 من ضمن المجموع=Included in the total
+📍 تحديد موقعي على الخريطة=📍 Pick my location on the map
+تحديد الموقع على الخريطة=Pick location on the map
+حرّكوا الخريطة ليصبح الدبوس فوق موقعكم بالضبط=Move the map until the pin is exactly on your location
+تعذّر تحديد الموقع. حرّكوا الخريطة إلى موقعكم.=Could not get your location. Move the map to it.
+تعذّر تحميل الخريطة. يمكنكم إرسال موقعكم عبر واتساب.=Could not load the map. Send your location on WhatsApp.
+◎ موقعي الحالي=◎ My location
+تأكيد الموقع=Confirm location
 تصفح المنتجات=Browse products
 استفسار عن خدماتنا عبر واتساب=Ask about our services on WhatsApp
 `;
