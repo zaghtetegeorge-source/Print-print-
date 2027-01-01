@@ -78,10 +78,20 @@
      "images": [
       "/img/g/premium-cards--diecut-400-1.jpg"
      ]
+    },
+    {
+     "id": "diecut-sq",
+     "name": "400 غرام · Die Cut مربّع 4.5×5 سم · 2000 بطاقة",
+     "size": "4.5×5 سم",
+     "price": 220,
+     "images": [
+      "/img/g/premium-cards--diecut-sq-1.jpg"
+     ]
     }
    ],
    "images": [
     "/img/g/premium-cards--diecut-400-1.jpg",
+    "/img/g/premium-cards--diecut-sq-1.jpg",
     "/img/g/premium-cards--uv-400-1.jpg",
     "/img/g/premium-cards--uv-760-1.jpg"
    ]
