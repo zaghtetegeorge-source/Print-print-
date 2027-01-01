@@ -374,8 +374,12 @@ A5 · 10 دفاتر=A5 · 10 books
 تصميم المواقع الإلكترونية=Website design
 عناويني المحفوظة=My saved addresses
 ➕ أضف عنوان جديد=➕ Add new address
-💾 حفظ العنوان=💾 Save address
+💾 حفظ البيانات=💾 Save details
+يرجى إدخال الاسم=Enter your name
+🚚 توصيل=🚚 Delivery
 يرجى إدخال المنطقة واسم البناء=Enter the area and building
+يجب دفع مبلغ مقدم لبدء تنفيذ الطلب=A deposit is required to start your order
+من ضمن المجموع=Included in the total
 تصفح المنتجات=Browse products
 استفسار عن خدماتنا عبر واتساب=Ask about our services on WhatsApp
 `;
