@@ -207,7 +207,7 @@ function track(n,d){if(window.fbq)fbq('track',n,d);var e={AddToCart:'add',Initia
 var SID=(function(){try{var s=sessionStorage.getItem('igSid');if(!s){s=(Math.random().toString(36)+'00000000').slice(2,10);sessionStorage.setItem('igSid',s)}return s}catch(x){return (Math.random().toString(36)+'00000000').slice(2,10)}})(),SENT={};
 function ev(e,item){if(location.hostname.indexOf('infinity-graphic.art')<0)return;if(e!=='add'){if(SENT[e])return;SENT[e]=1}post({action:'web_event',ev:e,sid:SID,item:item||''}).catch(function(){})}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&/wa\.me|whatsapp\.com/i.test(a.getAttribute('href')||''))ev('whatsapp')},true);
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-c],[data-add],.card,#tiles button');if(b)ev('browse')},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-hero],[data-c],[data-add],.card,#tiles button');if(b)ev('browse')},true);
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
 if(b.dataset.pay){b.disabled=true;post({action:'web_pay',id:b.dataset.pay}).then(function(j){if(j.ok&&j.url){var u=j.url,l=(u.match(/\/pay\?id=(pl_\w+)/)||[])[1];payStore({id:b.dataset.pay,link:l||'',ask:true,at:Date.now()});location.href=l?u+'&from=shop':u;return}b.disabled=false;b.textContent=j.error||'لا يوجد مبلغ مستحق'}).catch(function(){b.disabled=false});return}
 if(b.id==='out'){setAcct(null);$('mine').innerHTML='';try{localStorage.removeItem('igOrders')}catch(e){}mine();return}
